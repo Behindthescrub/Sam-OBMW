@@ -707,7 +707,10 @@ create policy audit_select on public.audit_logs
 grant usage on schema public to anon, authenticated;
 grant select on all tables in schema public to anon, authenticated;
 grant insert, update, delete on all tables in schema public to authenticated;
-revoke all on public.audit_logs from anon, authenticated;   -- RPC writes only
+-- audit_logs: written only by SECURITY DEFINER RPCs (RLS denies direct writes),
+-- but the superadmin console must be able to READ it (audit_select policy).
+revoke insert, update, delete on public.audit_logs from anon, authenticated;
+grant select on public.audit_logs to anon, authenticated;
 revoke insert on public.bills, public.payments from authenticated; -- RPC only
 grant execute on function public.create_bill(uuid, jsonb, numeric, text) to authenticated;
 grant execute on function public.record_payment(uuid, numeric, text, text) to authenticated;
