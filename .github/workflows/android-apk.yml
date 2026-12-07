@@ -1,0 +1,67 @@
+name: Android APK
+
+# Builds the installable Android app (arm64) on GitHub's servers and attaches
+# the file to the run as the artifact "hisab-khitab-apk" (Actions tab -> open
+# the run -> Artifacts). Runs on pushes that change the mobile app, or manually
+# with the "Run workflow" button.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mobile/**"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # The versions are the ones the project is configured for: compileSdk 36,
+      # build-tools 36.0.0, NDK 27.1.12297006 and CMake 3.22.1.
+      - uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+
+      # npm ci also runs the postinstall script, which re-applies
+      # patches/expo-modules-core+58.2.1.patch (fix for Android Gradle Plugin 9).
+      - name: Install app dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build release APK
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon --console=plain
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: hisab-khitab-apk
+          path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,26 @@
+diff --git a/node_modules/expo-modules-core/android/build.gradle b/node_modules/expo-modules-core/android/build.gradle
+index 4cc369a..1315b89 100644
+--- a/node_modules/expo-modules-core/android/build.gradle
++++ b/node_modules/expo-modules-core/android/build.gradle
+@@ -606,7 +606,20 @@ abstract class PrebuiltSourceHashValueSource implements ValueSource<String, Preb
+   }
+ }
+ 
+-def stripBinary = PrebuiltNativeLibs.findLlvmStrip(android.ndkDirectory)
++// AGP 9 removed eager `android.ndkDirectory`/`android.sdkDirectory` from the DSL.
++// Locate the NDK directly from the SDK root.
++def ndkDirForStrip = null
++try { ndkDirForStrip = android.ndkDirectory } catch (Throwable ignored) {
++  def sdkRoot = System.getenv("ANDROID_HOME")
++  if (sdkRoot != null) {
++    def ndkRoot = new File(sdkRoot, "ndk")
++    if (ndkRoot.exists()) {
++      def versions = ndkRoot.listFiles()?.findAll { it.isDirectory() }?.sort { a, b -> b.name <=> a.name }
++      if (versions) { ndkDirForStrip = versions.first() }
++    }
++  }
++}
++def stripBinary = ndkDirForStrip != null ? PrebuiltNativeLibs.findLlvmStrip(ndkDirForStrip) : null
+ def cacheStagingDir = layout.buildDirectory.dir("tmp/cache-prebuilt-natives").get().asFile
+ def variantDescriptors = prebuiltVariants.collect { variant ->
+   def variantCap = variant.capitalize()

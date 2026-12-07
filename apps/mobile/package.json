@@ -10,7 +10,8 @@
     "build:production": "eas build --profile production --platform android",
     "update:preview": "eas update --branch preview",
     "update:production": "eas update --branch production",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.0",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
+    "patch-package": "^8.0.1",
     "typescript": "~5.9.0"
   },
   "private": true
