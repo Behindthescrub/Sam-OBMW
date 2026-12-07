@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\n\nexport default function Home() {\n  // The console lives at /shops; middleware will bounce to /login if signed out.\n  redirect('/shops');\n}\n"],"names":["Home"],"mappings":"AAAA,EAAA,CAAA,CAAA,OAAA,IAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EAEtB,CAAA,EAAA,EAAA,QAAQ,EAAC,SACX"}},
+    {"offset": {"line": 0, "column": 123}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 130}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 158}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Sam Khata",
+    "slug": "sam-obmw",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "samkhata",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f2f4f8",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.samobmw.app",
+      "infoPlist": { "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": false } }
+    },
+    "android": {
+      "package": "com.samobmw.app",
+      "permissions": ["INTERNET"],
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "updates": {
+      "url": "https://u.expo.dev/your-project-id-here",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "requestHeaders": {
+        "expo-channel-name": "preview"
+      }
+    },
+    "runtimeVersion": { "policy": "appVersion" },
+    "extra": {
+      "supabaseUrl": "https://ygqnfwcobvemfiwgftia.supabase.co",
+      "supabaseAnonKey": "PASTE_YOUR_ANON_KEY_HERE",
+      "eas": { "projectId": "your-eas-project-id-here" }
+    },
+    "eas": { "projectId": "your-eas-project-id-here" }
+  }
+}

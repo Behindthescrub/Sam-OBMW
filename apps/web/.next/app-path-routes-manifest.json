@@ -1,0 +1,12 @@
+{
+  "/(dashboard)/audit/page": "/audit",
+  "/(dashboard)/bills/page": "/bills",
+  "/(dashboard)/config/page": "/config",
+  "/(dashboard)/shops/page": "/shops",
+  "/(dashboard)/users/page": "/users",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/denied/page": "/denied",
+  "/login/page": "/login",
+  "/page": "/"
+}
