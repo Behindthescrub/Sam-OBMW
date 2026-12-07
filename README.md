@@ -2,7 +2,7 @@
 
 **Udhaar (shop credit) platform with three roles on one backend.**
 
-*Hisab Khitab* — logo (navy `#022d62` + orange `#fc8c08`), wordmark and tagline are in `apps/mobile/assets/` and `apps/web/public/`; the mark is used as the app icon, splash, favicon and as a subtle watermark behind khata/bill screens and console tables.
+*Hisab Khitab* — logo (navy `#022d62` + orange `#fc8c08`), wordmark and tagline are in `apps/mobile/assets/` and `public/` (repo root); the mark is used as the app icon, splash, favicon and as a subtle watermark behind khata/bill screens and console tables.
 
 | Role | Where they log in | What they do |
 |---|---|---|
@@ -32,7 +32,7 @@ sam-obmw/
 #    supabase/migrations/0002_seed.sql
 
 # 2) Web console
-cd apps/web
+cd .            # the web console now lives at the repo root
 cp .env.example .env.local         # fill in your anon key
 npm install && npm run dev         # http://localhost:3000
 

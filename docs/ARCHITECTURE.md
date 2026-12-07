@@ -1,6 +1,6 @@
 # Architecture
 
-Product name: **Hisab Khitab** (repo `Sam-OBMW`). Brand assets live in `apps/mobile/assets/` (icon, adaptive icon, splash, watermark, wordmark, tagline) and `apps/web/public/` (favicons, logo, wordmark, tagline).
+Product name: **Hisab Khitab** (repo `Sam-OBMW`). Layout: the **web console is the repo root** (import into Vercel with no settings), and the Expo app lives at `apps/mobile/`. Brand assets: `apps/mobile/assets/` (icon, adaptive icon, splash, watermark, wordmark, tagline) and `public/` (favicons, logo, wordmark, tagline).
 
 ## System overview
 
@@ -8,7 +8,7 @@ Product name: **Hisab Khitab** (repo `Sam-OBMW`). Brand assets live in `apps/mob
 ┌────────────────────────┐        ┌────────────────────────┐
 │  Mobile app (Expo)     │        │  Web console (Next.js) │
 │  USER + OWNER          │        │  SUPERADMIN only       │
-│  apps/mobile           │        │  apps/web (Vercel)     │
+│  apps/mobile           │        │  repo root (Vercel)    │
 └───────────┬────────────┘        └───────────┬────────────┘
             │  supabase-js (anon key)         │  @supabase/ssr (anon key)
             │                                 │

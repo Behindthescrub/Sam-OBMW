@@ -11,4 +11,4 @@ web-build/
 next-env.d.ts
 .vercel
 .next/
-apps/web/.next/
+apps/mobile/.expo/

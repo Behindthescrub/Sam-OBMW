@@ -18,7 +18,7 @@ Supabase dashboard → **Project Settings → API**:
 ## 2) Web console → Vercel
 
 ```bash
-# from apps/web (or import the monorepo with Root Directory = apps/web)
+# from the repo root (the web console IS the root — no Root Directory setting needed)
 npm i -g vercel
 vercel            # first deploy (link project)
 vercel --prod
@@ -31,9 +31,21 @@ NEXT_PUBLIC_SUPABASE_URL  = https://ygqnfwcobvemfiwgftia.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY = eyJ... (anon public)
 ```
 
-If your repo is the monorepo, set **Root Directory = `apps/web`** when
-importing on vercel.com. Login at `https://your-app.vercel.app` with the
-superadmin account; USER/OWNER logins are refused by design.
+The web console is at the **repo root**, so you can import with all defaults:
+
+1. vercel.com → **Add New… → Project** → import the `Sam-OBMW` GitHub repo.
+2. Framework Preset: **Next.js** (auto-detected) — leave Root Directory, Build
+   Command and Output Directory untouched.
+3. Add the two environment variables above (either during import or in
+   Project → Settings → Environment Variables), then **Deploy**.
+4. Login at `https://your-app.vercel.app` with the superadmin account;
+   USER/OWNER logins are refused by design.
+
+**If your existing project 404s** (`hisabkhitab.vercel.app`): that import
+predates the restructure — the old repo root had no `package.json`, so Vercel
+built nothing. Fix: Vercel project → **Settings → General → Root Directory** →
+set it to the repo root (clear the field), then **Deployments → latest → … →
+Redeploy** — or delete the project and re-import it fresh.
 
 ## 3) Mobile → EAS Build + OTA
 
