@@ -17,7 +17,7 @@ export function Watermark({
   return (
     <View pointerEvents="none" style={[styles.fill, style]}>
       <Image
-        source={source ?? require('../assets/watermark.png')}
+        source={source ?? require('../../assets/watermark.png')}
         style={{ width: size, height: size * 0.673, opacity, alignSelf: 'center' }}
         resizeMode="contain"
       />
@@ -30,17 +30,17 @@ export function BrandLockup({ compact = false }: { compact?: boolean }) {
   return (
     <View style={styles.lockup}>
       <Image
-        source={require('../assets/logo.png')}
+        source={require('../../assets/logo.png')}
         style={{ width: compact ? 84 : 118, height: (compact ? 84 : 118) * 0.673 }}
         resizeMode="contain"
       />
       <Image
-        source={require('../assets/wordmark.png')}
+        source={require('../../assets/wordmark.png')}
         style={{ width: compact ? 190 : 240, height: (compact ? 190 : 240) * 0.151 }}
         resizeMode="contain"
       />
       <Image
-        source={require('../assets/tagline.png')}
+        source={require('../../assets/tagline.png')}
         style={{ width: compact ? 168 : 210, height: (compact ? 168 : 210) * 0.0434 }}
         resizeMode="contain"
       />
