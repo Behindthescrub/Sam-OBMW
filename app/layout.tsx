@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hisab Khitab · Superadmin Console',
-  description: 'Platform administration for the Hisab Khitab udhaar network',
+  title: 'Hisab Khitab — Udhaar khata, billing & inventory app',
+  description:
+    'Hisab Khitab: the mobile app for customers and shop owners — digital khata, billing and inventory. Platform admins sign in at /superadmin.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

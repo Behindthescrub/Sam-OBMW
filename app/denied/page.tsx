@@ -13,8 +13,8 @@ export default function DeniedPage() {
         <div className="note">
           👤 Customers and 🏪 owners: open the <b>Hisab Khitab mobile app</b> instead.
         </div>
-        <Link href="/login" className="btn" style={{ display: 'inline-block', marginTop: 8, padding: '10px 18px' }}>
-          Back to login
+        <Link href="/" className="btn" style={{ display: 'inline-block', marginTop: 8, padding: '10px 18px' }}>
+          Back to home
         </Link>
       </div>
     </div>

@@ -12,7 +12,7 @@ export default function SignOutButton() {
       onClick={async () => {
         const supabase = createClient();
         await supabase.auth.signOut();
-        router.replace('/login');
+        router.replace('/');
         router.refresh();
       }}
     >

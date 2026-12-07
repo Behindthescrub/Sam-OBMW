@@ -21,11 +21,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/wordmark.png" alt="Hisab Khitab" width={132} style={{ display: 'block', marginTop: 7 }} />
         </div>
-        <Link href="/shops">🏪 Shops</Link>
-        <Link href="/users">👥 Users</Link>
-        <Link href="/bills">🧾 Bills</Link>
-        <Link href="/config">⚙️ App Config</Link>
-        <Link href="/audit">📜 Audit Log</Link>
+        <Link href="/superadmin/shops">🏪 Shops</Link>
+        <Link href="/superadmin/users">👥 Users</Link>
+        <Link href="/superadmin/bills">🧾 Bills</Link>
+        <Link href="/superadmin/config">⚙️ App Config</Link>
+        <Link href="/superadmin/audit">📜 Audit Log</Link>
         <div className="who">
           {profile.full_name || 'Superadmin'}
           <br />

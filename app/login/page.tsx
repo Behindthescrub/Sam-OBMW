@@ -41,7 +41,7 @@ export default function LoginPage() {
         setErr('This superadmin account is blocked.');
         return;
       }
-      router.replace('/shops');
+      router.replace('/superadmin/shops');
       router.refresh();
     } catch (e: any) {
       setErr(e.message || 'Login failed. Check your credentials.');

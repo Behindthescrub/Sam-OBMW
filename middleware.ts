@@ -4,9 +4,9 @@ import { createServerClient } from '@supabase/ssr';
 /**
  * Edge RBAC gate:
  *  1. Every session cookie is refreshed here (App Router pattern).
- *  2. Signed-out users are sent to /login (except public routes).
- *  3. Signed-in users WITHOUT the SUPERADMIN role are sent to /denied.
- *     USER and OWNER accounts cannot use the web console at all.
+ *  2. Public site: / (landing + app download), /login, /denied, /download/**
+ *  3. /superadmin/** requires a signed-in SUPERADMIN; everyone else is
+ *     bounced to /login. USER and OWNER accounts cannot use the web console.
  */
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -34,7 +34,11 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const isPublic = pathname === '/login' || pathname === '/denied' || pathname === '/';
+  const isPublic =
+    pathname === '/' ||
+    pathname === '/login' ||
+    pathname === '/denied' ||
+    pathname.startsWith('/download');
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
