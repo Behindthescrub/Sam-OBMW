@@ -7,15 +7,23 @@
     "scheme": "hisabkhitab",
     "userInterfaceStyle": "light",
     "backgroundColor": "#ffffff",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.samobmw.app",
-      "infoPlist": { "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": false } }
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false
+        }
+      }
     },
     "android": {
       "package": "com.samobmw.app",
-      "permissions": ["INTERNET"],
+      "permissions": [
+        "INTERNET"
+      ],
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -34,7 +42,9 @@
         }
       ]
     ],
-    "experiments": { "typedRoutes": true },
+    "experiments": {
+      "typedRoutes": true
+    },
     "updates": {
       "url": "https://u.expo.dev/your-project-id-here",
       "checkAutomatically": "ON_LOAD",
@@ -43,12 +53,18 @@
         "expo-channel-name": "preview"
       }
     },
-    "runtimeVersion": { "policy": "appVersion" },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "extra": {
       "supabaseUrl": "https://ygqnfwcobvemfiwgftia.supabase.co",
-      "supabaseAnonKey": "PASTE_YOUR_ANON_KEY_HERE",
-      "eas": { "projectId": "your-eas-project-id-here" }
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlncW5md2NvYnZlbWZpd2dmdGlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTgzMjgsImV4cCI6MjExMjE3NDMyOH0.eBqCgxmbXGuzocFEEIcyb6TlxQdZTqE2-UMu56Mk7ow",
+      "eas": {
+        "projectId": "your-eas-project-id-here"
+      }
     },
-    "eas": { "projectId": "your-eas-project-id-here" }
+    "eas": {
+      "projectId": "your-eas-project-id-here"
+    }
   }
 }
