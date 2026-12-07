@@ -12,3 +12,7 @@ next-env.d.ts
 .vercel
 .next/
 apps/mobile/.expo/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
