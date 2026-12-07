@@ -1,5 +1,5 @@
 diff --git a/node_modules/expo-modules-core/android/build.gradle b/node_modules/expo-modules-core/android/build.gradle
-index 4cc369a..1315b89 100644
+index 4cc369a..6ee3cea 100644
 --- a/node_modules/expo-modules-core/android/build.gradle
 +++ b/node_modules/expo-modules-core/android/build.gradle
 @@ -606,7 +606,20 @@ abstract class PrebuiltSourceHashValueSource implements ValueSource<String, Preb
@@ -7,8 +7,8 @@ index 4cc369a..1315b89 100644
  }
  
 -def stripBinary = PrebuiltNativeLibs.findLlvmStrip(android.ndkDirectory)
-+// AGP 9 removed eager `android.ndkDirectory`/`android.sdkDirectory` from the DSL.
-+// Locate the NDK directly from the SDK root.
++// AGP 9's new DSL (android.newDsl=true) does not provide `android.ndkDirectory`.
++// Use it when present, otherwise locate the newest NDK in the SDK folder.
 +def ndkDirForStrip = null
 +try { ndkDirForStrip = android.ndkDirectory } catch (Throwable ignored) {
 +  def sdkRoot = System.getenv("ANDROID_HOME")
