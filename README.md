@@ -1,6 +1,8 @@
-# Sam-OBMW
+# Hisab Khitab — Sam-OBMW
 
-**Udhaar (shop credit) platform with three roles on one backend:**
+**Udhaar (shop credit) platform with three roles on one backend.**
+
+*Hisab Khitab* — logo (navy `#022d62` + orange `#fc8c08`), wordmark and tagline are in `apps/mobile/assets/` and `apps/web/public/`; the mark is used as the app icon, splash, favicon and as a subtle watermark behind khata/bill screens and console tables.
 
 | Role | Where they log in | What they do |
 |---|---|---|

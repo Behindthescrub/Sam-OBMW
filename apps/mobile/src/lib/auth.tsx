@@ -127,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })();
       Alert.alert(
         'Use the web portal',
-        'Superadmin accounts cannot use the mobile app. Please sign in at the Sam-OBMW web dashboard.',
+        'Superadmin accounts cannot use the mobile app. Please sign in at the Hisab Khitab web dashboard.',
         [{ text: 'OK' }]
       );
       router.replace('/(auth)/login');
@@ -184,7 +184,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           <Text style={styles.title}>Update Required</Text>
           <Text style={styles.body}>
             {forceUpdate.message ||
-              'A new version of Sam Khata is required to continue. Please update from the Play Store.'}
+              'A new version of Hisab Khitab is required to continue. Please update from the Play Store.'}
           </Text>
           <Text style={styles.versions}>
             You have {Constants.expoConfig?.version ?? '1.0.0'} · Need {forceUpdate.min_required_version}

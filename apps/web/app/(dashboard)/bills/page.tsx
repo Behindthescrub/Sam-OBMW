@@ -34,6 +34,8 @@ export default async function BillsPage({
       </div>
 
       <div className="card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wm" src="/logo.png" alt="" />
         <div style={{ overflowX: 'auto' }}>
           <table>
             <thead>
@@ -79,6 +81,11 @@ export default async function BillsPage({
         {pageNum * perPage < (count ?? 0) && (
           <a className="btn ghost" href={`/bills?page=${pageNum + 1}`}>Older →</a>
         )}
+      </div>
+      <div className="pagefoot">
+        HISAB KHITAB
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/tagline.png" alt="" />
       </div>
     </>
   );

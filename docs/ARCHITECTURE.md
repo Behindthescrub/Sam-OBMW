@@ -1,5 +1,7 @@
 # Architecture
 
+Product name: **Hisab Khitab** (repo `Sam-OBMW`). Brand assets live in `apps/mobile/assets/` (icon, adaptive icon, splash, watermark, wordmark, tagline) and `apps/web/public/` (favicons, logo, wordmark, tagline).
+
 ## System overview
 
 ```

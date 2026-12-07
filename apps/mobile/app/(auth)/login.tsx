@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useState } from 'react';
 import { supabase } from '../../src/lib/supabase';
+import { BrandLockup, Watermark } from '../../src/components/Brand';
 
 export default function Login() {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
@@ -54,8 +55,8 @@ export default function Login() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.wrap} keyboardShouldPersistTaps="handled">
-        <Text style={styles.logo}>🏪</Text>
-        <Text style={styles.h1}>Sam Khata</Text>
+        <Watermark size={230} />
+        <BrandLockup compact />
         <Text style={styles.sub}>
           {mode === 'login' ? 'Welcome back — log in to your khata' : 'Create your account (customers)'}
         </Text>
@@ -108,15 +109,14 @@ export default function Login() {
           Owner? Use the same app — choose "I own a shop" after signing up. {'\n'}
           Superadmin? Use the web dashboard only.
         </Text>
+        <Text style={styles.brandFoot}>Hisab Khitab</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flexGrow: 1, justifyContent: 'center', padding: 22, paddingTop: 60 },
-  logo: { fontSize: 54, textAlign: 'center' },
-  h1: { fontSize: 26, fontWeight: '800', textAlign: 'center', color: '#0b5c3d', marginTop: 4 },
+  wrap: { flexGrow: 1, justifyContent: 'center', padding: 22, paddingTop: 60, paddingBottom: 40 },
   sub: { textAlign: 'center', color: '#6b7686', marginBottom: 18, fontSize: 14 },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: '#e5e9f0' },
   tabs: { flexDirection: 'row', backgroundColor: '#e8ecf1', borderRadius: 10, padding: 4, marginBottom: 12 },
@@ -132,4 +132,5 @@ const styles = StyleSheet.create({
   btn: { backgroundColor: '#0e7a4f', borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginTop: 16 },
   btnText: { color: '#fff', fontWeight: '800', fontSize: 15.5 },
   foot: { textAlign: 'center', color: '#9aa3b2', fontSize: 12.5, marginTop: 16, lineHeight: 18 },
+  brandFoot: { textAlign: 'center', color: '#c6cdd8', fontSize: 11, fontWeight: '800', letterSpacing: 0.5, marginTop: 10 },
 });

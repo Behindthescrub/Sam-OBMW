@@ -53,8 +53,15 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={submit}>
-        <h1>🛡️ Sam-OBMW Console</h1>
-        <div className="sub">Superadmin access only — web portal</div>
+        <div className="brand-lockup">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Hisab Khitab" width={92} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/wordmark.png" alt="Hisab Khitab" width={200} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/tagline.png" alt="" width={170} />
+        </div>
+        <div className="sub" style={{ marginTop: 10 }}>Superadmin access only — web portal</div>
         <label className="f">Email</label>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
           placeholder="admin@samobmw.app" autoFocus />
@@ -66,7 +73,7 @@ export default function LoginPage() {
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
         <div className="note">
-          👤 Customers and 🏪 shop owners: please use the <b>Sam Khata mobile app</b> — this portal
+          👤 Customers and 🏪 shop owners: please use the <b>Hisab Khitab mobile app</b> — this portal
           is for platform administration only.
         </div>
       </form>

@@ -7,6 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { supabase } from '../../src/lib/supabase';
 import { rupees } from '../../src/lib/types';
 import type { BillItem, Product } from '../../src/lib/types';
+import { Watermark } from '../../src/components/Brand';
 
 export default function BillScreen() {
   const { cid, name } = useLocalSearchParams<{ cid: string; name: string }>();
@@ -157,6 +158,7 @@ export default function BillScreen() {
       <Modal visible={summary} animationType="slide" transparent onRequestClose={() => setSummary(false)}>
         <View style={s.modalWrap}>
           <View style={s.modal}>
+            <Watermark size={200} style={{ top: 90 }} />
             <Text style={s.mTitle}>Confirm bill — {name}</Text>
             <ScrollView style={{ maxHeight: 300 }}>
               {billItems.map((i, k) => (

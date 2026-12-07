@@ -8,6 +8,7 @@ import { Linking } from 'react-native';
 import { supabase } from '../../../src/lib/supabase';
 import { rupees } from '../../../src/lib/types';
 import type { MyKhata } from '../../../src/lib/types';
+import { Watermark } from '../../../src/components/Brand';
 
 export default function UserKhata() {
   const [khatas, setKhatas] = useState<MyKhata[]>([]);
@@ -53,6 +54,7 @@ export default function UserKhata() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#f2f4f8' }}>
+      <Watermark size={210} />
       <View style={s.head}>
         <View style={{ flex: 1 }}>
           <Text style={s.h1}>My Khata</Text>

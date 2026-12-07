@@ -22,6 +22,8 @@ export default async function UsersPage() {
       </div>
 
       <div className="card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wm" src="/logo.png" alt="" />
         <h2>All accounts (latest 300)</h2>
         <div style={{ overflowX: 'auto' }}>
           <table>
@@ -52,6 +54,11 @@ export default async function UsersPage() {
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="pagefoot">
+        HISAB KHITAB
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/tagline.png" alt="" />
       </div>
     </>
   );

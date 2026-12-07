@@ -15,6 +15,8 @@ export default async function ConfigPage() {
       <h1 style={{ marginTop: 0 }}>⚙️ App Config</h1>
 
       <div className="card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wm" src="/logo.png" alt="" />
         <h2>📱 Mobile — force update &amp; maintenance</h2>
         {cfg.mobile ? (
           <ConfigEditor
@@ -35,6 +37,8 @@ export default async function ConfigPage() {
       </div>
 
       <div className="card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wm" src="/logo.png" alt="" />
         <h2>🌐 Platform</h2>
         {cfg.platform ? (
           <ConfigEditor
@@ -49,6 +53,11 @@ export default async function ConfigPage() {
         ) : (
           <div className="err">platform config row missing — run the seed migration.</div>
         )}
+      </div>
+      <div className="pagefoot">
+        HISAB KHITAB
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/tagline.png" alt="" />
       </div>
     </>
   );

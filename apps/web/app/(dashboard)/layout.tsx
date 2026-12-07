@@ -15,7 +15,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <div className="shell">
       <nav className="sidebar">
-        <div className="logo">Sam<span>·</span>OBMW</div>
+        <div className="logo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="" width={30} style={{ display: 'block' }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/wordmark.png" alt="Hisab Khitab" width={132} style={{ display: 'block', marginTop: 7 }} />
+        </div>
         <Link href="/shops">🏪 Shops</Link>
         <Link href="/users">👥 Users</Link>
         <Link href="/bills">🧾 Bills</Link>

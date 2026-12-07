@@ -7,6 +7,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { supabase } from '../../../src/lib/supabase';
 import { useAuth } from '../../../src/lib/auth';
 import { rupees } from '../../../src/lib/types';
+import { Watermark } from '../../../src/components/Brand';
 import type { KhataRow, Shop } from '../../../src/lib/types';
 
 export default function OwnerHome() {
@@ -100,6 +101,7 @@ export default function OwnerHome() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#f2f4f8' }}>
+      <Watermark size={210} />
       <View style={s.head}>
         <View style={{ flex: 1 }}>
           <Text style={s.h1}>{shop?.name ?? 'My Shop'}</Text>

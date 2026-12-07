@@ -1,4 +1,8 @@
 :root {
+  /* Hisab Khitab brand: navy #022d62 + orange #fc8c08 (from supplied logo) */
+  --navy: #022d62;
+  --navy-deep: #0d2b20;
+  --orange: #fc8c08;
   --brand: #0e7a4f;
   --brand-ink: #0b5c3d;
   --brand-soft: #e2f4ec;
@@ -95,3 +99,20 @@ label.f { display: block; font-size: 12.5px; font-weight: 700; color: var(--mute
   .sidebar .who { display: none; }
   .main { padding: 16px; }
 }
+
+/* ---- Hisab Khitab branding ---- */
+.brand-lockup {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 4px 0 2px;
+}
+.sidebar .logo { padding: 4px 10px 16px; }
+.card { position: relative; overflow: hidden; }
+.card .wm {
+  position: absolute; right: 18px; bottom: 6px;
+  width: 150px; opacity: 0.05; pointer-events: none; user-select: none;
+}
+.pagefoot {
+  text-align: center; color: #b6bec9; font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0.6px; margin-top: 26px;
+}
+.pagefoot img { width: 84px; opacity: 0.5; display: block; margin: 6px auto 0; }

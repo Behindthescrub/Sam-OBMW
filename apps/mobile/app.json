@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Sam Khata",
-    "slug": "sam-obmw",
+    "name": "Hisab Khitab",
+    "slug": "hisab-khitab",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "samkhata",
+    "scheme": "hisabkhitab",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#f2f4f8",
+    "backgroundColor": "#ffffff",
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
@@ -16,9 +16,24 @@
     "android": {
       "package": "com.samobmw.app",
       "permissions": ["INTERNET"],
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-logo.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
     "experiments": { "typedRoutes": true },
     "updates": {
       "url": "https://u.expo.dev/your-project-id-here",

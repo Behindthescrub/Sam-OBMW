@@ -7,6 +7,7 @@ import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { supabase } from '../../src/lib/supabase';
 import { rupees } from '../../src/lib/types';
 import type { Bill, Payment } from '../../src/lib/types';
+import { Watermark } from '../../src/components/Brand';
 
 export default function CustomerDetail() {
   const { cid, name } = useLocalSearchParams<{ cid: string; name: string }>();
@@ -64,6 +65,7 @@ export default function CustomerDetail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#f2f4f8' }}>
+      <Watermark size={220} />
       <View style={s.head}>
         <TouchableOpacity onPress={() => router.back()} style={s.back}>
           <Text style={{ color: '#0b5c3d', fontWeight: '800', fontSize: 18 }}>←</Text>

@@ -33,6 +33,8 @@ export default async function ShopsPage() {
       </div>
 
       <div className="card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wm" src="/logo.png" alt="" />
         <h2>All shops — approve, suspend, inspect</h2>
         <div style={{ overflowX: 'auto' }}>
           <table>
@@ -70,6 +72,11 @@ export default async function ShopsPage() {
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="pagefoot">
+        HISAB KHITAB
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/tagline.png" alt="" />
       </div>
     </>
   );
