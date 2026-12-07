@@ -16,17 +16,24 @@
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password,
   email_confirmed_at, created_at, updated_at,
-  raw_app_meta_data, raw_user_meta_data
+  raw_app_meta_data, raw_user_meta_data,
+  -- GoTrue's Go struct scans these as non-nullable strings; leaving them NULL
+  -- makes every password login for the row 500 ("Database error querying schema").
+  confirmation_token, recovery_token, email_change_token_new, email_change,
+  email_change_token_current, phone_change, phone_change_token, reauthentication_token
 ) values
   ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
    'admin@samobmw.app', crypt('SuperAdmin#2026', gen_salt('bf', 10)), now(), now(), now(),
-   '{"provider":"email","providers":["email"]}', '{"full_name":"Sam (Super Admin)"}'),
+   '{"provider":"email","providers":["email"]}', '{"full_name":"Sam (Super Admin)"}',
+   '', '', '', '', '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
    'owner@samobmw.app', crypt('Owner#2026', gen_salt('bf', 10)), now(), now(), now(),
-   '{"provider":"email","providers":["email"]}', '{"full_name":"Ramesh Gupta"}'),
+   '{"provider":"email","providers":["email"]}', '{"full_name":"Ramesh Gupta"}',
+   '', '', '', '', '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
    'user@samobmw.app', crypt('User#2026', gen_salt('bf', 10)), now(), now(), now(),
-   '{"provider":"email","providers":["email"]}', '{"full_name":"Rahul Kumar","phone":"9876543210"}')
+   '{"provider":"email","providers":["email"]}', '{"full_name":"Rahul Kumar","phone":"9876543210"}',
+   '', '', '', '', '', '', '', '')
 on conflict do nothing;
 
 -- identities rows (GoTrue requires these for password login)
