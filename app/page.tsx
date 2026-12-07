@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 /**
  * Landing page (public):
  *  - Hero with brand lockup and the main "Download App" CTA.
- *  - The APK download link is /download/hisab-khitab.apk (public dir).
- *    When no APK has been published yet, the button shows a "coming soon"
- *    state and points users to the QR/link once you drop the file in
- *    public/download/ and redeploy.
+ *  - The APK download link is /download/hisab-khitab.apk (public dir). The
+ *    file there is the release build of apps/mobile (see
+ *    .github/workflows/android-apk.yml). When a new build replaces it, also
+ *    update the size shown on the button.
  *  - Superadmin entry is the small "Admin login" link in the footer.
  */
 
@@ -63,7 +63,7 @@ export default function Home() {
                 <span className="l-btn-ic">⬇</span>
                 <span>
                   <b>Download App</b>
-                  <small>Android · free · ~25 MB</small>
+                  <small>Android · free · ~40 MB</small>
                 </span>
               </a>
               <a className="l-btn-alt" href="#how">
