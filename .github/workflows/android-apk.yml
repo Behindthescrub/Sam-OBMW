@@ -43,11 +43,12 @@ jobs:
 
       # The versions are the ones React Native 0.88 / Expo 58 are configured for
       # (its gradle/libs.versions.toml): compileSdk 37, build-tools 37.0.0,
-      # NDK 27.1.12297006 and CMake 3.22.1.
+      # NDK 27.1.12297006 and CMake 3.22.1. Android 37 is published per minor
+      # release, so the platform package is "platforms;android-37.0".
       - uses: android-actions/setup-android@v4
 
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
 
       # npm ci also runs the postinstall script, which re-applies
       # patches/expo-modules-core+58.2.1.patch (locates the NDK without the
