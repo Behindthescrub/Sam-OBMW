@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Modal, View, Text, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import * as Updates from 'expo-updates';
@@ -41,7 +41,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [forceUpdate, setForceUpdate] = useState<MobileConfig | null>(null);
-  const routed = useRef(false);
+  // the auth state we last routed for ('anon' = signed out). Routing must run
+  // again whenever this changes — e.g. after a login — but not on every
+  // profile refresh, which would remount the screen the user is on.
+  const routedFor = useRef<string | null>(null);
 
   /* ---- 1) force-update / maintenance gate (runs before anything else) ---- */
   useEffect(() => {
@@ -94,7 +97,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_e, session) => {
       if (!session) {
         setProfile(null);
-        routed.current = false;
         return;
       }
       const { data: p } = await supabase
@@ -109,15 +111,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         setProfile(p as Profile);
+      } else {
+        // Signed in but no profile row (signup trigger failed): signing out
+        // with a clear message beats silently staying on the login screen.
+        await supabase.auth.signOut();
+        Alert.alert('Account incomplete', 'Your account is missing its profile. Please contact support.');
       }
     });
     return () => subscription.unsubscribe();
   }, []);
 
-  /* ---- 4) role-based routing after profile resolves ---- */
+  /* ---- 4) role-based routing; runs whenever the signed-in state changes ----
+     The ref records which auth state we last routed for: routing must run
+     again after a login (or the user stays on the login screen forever, even
+     though the sign-in succeeded server-side — 36 sessions in 8 minutes on
+     the first real login), but not on every profile refresh, which would
+     remount the screen the user is on. */
   useEffect(() => {
-    if (loading || routed.current || forceUpdate) return;
-    routed.current = true;
+    if (loading || forceUpdate) return;
+    const authState = profile ? profile.role : 'anon';
+    if (routedFor.current === authState) return; // already showing this state
+    routedFor.current = authState;
     if (!profile) {
       router.replace('/(auth)/login');
     } else if (profile.role === 'SUPERADMIN') {
@@ -161,9 +175,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = async () => {
     await supabase.auth.signOut();
     setProfile(null);
-    routed.current = false;
     router.replace('/(auth)/login');
   };
+  // manual sign-out from a screen button: the auth listener fires too, this
+  // just makes the navigation immediate.
 
   const refreshProfile = async () => {
     const { data: { session } } = await supabase.auth.getSession();

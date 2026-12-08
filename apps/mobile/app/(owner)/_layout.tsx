@@ -1,4 +1,4 @@
-import { Redirect, useSegments } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useAuth } from '../../src/lib/auth';
 import { Text, View } from 'react-native';
 
@@ -8,9 +8,8 @@ export default function OwnerLayout() {
   const { profile, loading } = useAuth();
   if (loading) return null;
   if (!profile) return <Redirect href="/(auth)/login" />;
-  if (profile.role !== 'OWNER') {
-    return <Redirect href={profile.role === 'USER' ? '/(user)/tabs/khata' : '/(auth)/login'} />;
-  }
+  if (profile.role === 'USER') return <Redirect href="/(user)/tabs/khata" />;
+  if (profile.role !== 'OWNER') return <Redirect href="/(auth)/login" />;
   // shop suspended/pending: show status screen instead of billing tools
   if (profile.shop_id === null) {
     return (
@@ -24,5 +23,5 @@ export default function OwnerLayout() {
       </View>
     );
   }
-  return <Redirect href="/(owner)/tabs/home" />;
+  return null; // render children (the tabs)
 }
